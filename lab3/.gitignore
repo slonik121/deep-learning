@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+# ваги окремих запусків - лише локально (у репозиторій іде тільки lab3_model.pt)
+runs/*/model.pt
+# набір даних не додається
+data/
+intel-image-classification/
+seg_train/
+seg_test/
+seg_pred/
