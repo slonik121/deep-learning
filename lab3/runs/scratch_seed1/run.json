@@ -1,0 +1,208 @@
+{
+  "regime": "scratch",
+  "seed": 1,
+  "config": {
+    "seed": 1,
+    "regime": "scratch",
+    "classes": [
+      "buildings",
+      "forest",
+      "glacier",
+      "mountain",
+      "sea",
+      "street"
+    ],
+    "img_size": 160,
+    "transforms": {
+      "train": [
+        {
+          "name": "RandomResizedCrop",
+          "size": 160,
+          "scale": [
+            0.7,
+            1.0
+          ],
+          "ratio": [
+            0.75,
+            1.3333333333333333
+          ],
+          "interpolation": "bilinear",
+          "antialias": true
+        },
+        {
+          "name": "RandomHorizontalFlip",
+          "p": 0.5
+        },
+        {
+          "name": "ToTensor"
+        },
+        {
+          "name": "Normalize",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ]
+        }
+      ],
+      "validation_test": [
+        {
+          "name": "Resize",
+          "size": [
+            160,
+            160
+          ],
+          "interpolation": "bilinear",
+          "antialias": true
+        },
+        {
+          "name": "ToTensor"
+        },
+        {
+          "name": "Normalize",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ]
+        }
+      ],
+      "test_time_augmentation": false
+    },
+    "model": {
+      "arch": "torchvision.models.resnet18",
+      "weights": null,
+      "fc": "torch.nn.Linear(512, 6), стандартна ініціалізація",
+      "trainable_modules": "all",
+      "eval_modules_during_training": [],
+      "batchnorm": {
+        "momentum": 0.1,
+        "eps": 1e-05
+      },
+      "total_params": 11179590,
+      "trainable_params": 11179590
+    },
+    "optimizer": {
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0001,
+      "amsgrad": false,
+      "maximize": false,
+      "foreach": null,
+      "capturable": false,
+      "differentiable": false,
+      "fused": null,
+      "decoupled_weight_decay": true,
+      "name": "torch.optim.AdamW",
+      "param_groups": [
+        {
+          "modules": "all",
+          "lr": 0.003
+        }
+      ]
+    },
+    "loss": "torch.nn.CrossEntropyLoss() (reduction='mean', label_smoothing=0.0)",
+    "training": {
+      "epochs": 8,
+      "steps_per_epoch": 38,
+      "total_steps": 304,
+      "train_loader": {
+        "batch_size": 32,
+        "shuffle": true,
+        "drop_last": false,
+        "num_workers": 0,
+        "generator": null,
+        "sampler": null
+      },
+      "eval_loader": {
+        "batch_size": 64,
+        "shuffle": false,
+        "num_workers": 0
+      },
+      "dtype": "float32",
+      "lr_schedule": null,
+      "grad_clipping": null,
+      "mixed_precision": false,
+      "label_smoothing": 0.0,
+      "class_weights": null,
+      "early_stopping": false,
+      "checkpoint_selection": "ваги після 8-ї епохи"
+    },
+    "metric": "macro-F1 (sklearn.metrics.f1_score, average='macro')"
+  },
+  "git": {
+    "commit": "d7969437a3f799bd5b4ba39a7e5cccc27d7241d7",
+    "dirty": true
+  },
+  "split_sha256": "148dad92de9a18670c177df9f8757aa6519fb0ea6d74a8ba723cfc4453f0a1bc",
+  "env": {
+    "python": "3.12.15",
+    "torch": "2.7.1",
+    "torchvision": "0.22.1",
+    "numpy": "2.2.6",
+    "device": "mps: Apple Silicon",
+    "platform": "macOS-27.0-arm64-arm-64bit"
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.5934649117787678,
+      "val_macro_f1": 0.4469336337032022
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.2708013463020325,
+      "val_macro_f1": 0.36178110651587164
+    },
+    {
+      "epoch": 3,
+      "train_loss": 1.2180882294972737,
+      "val_macro_f1": 0.39161041926591994
+    },
+    {
+      "epoch": 4,
+      "train_loss": 1.1485361297925314,
+      "val_macro_f1": 0.5128954712418975
+    },
+    {
+      "epoch": 5,
+      "train_loss": 1.1011051003138224,
+      "val_macro_f1": 0.5213692294745996
+    },
+    {
+      "epoch": 6,
+      "train_loss": 1.044364177385966,
+      "val_macro_f1": 0.3907031819249562
+    },
+    {
+      "epoch": 7,
+      "train_loss": 1.0466513315836588,
+      "val_macro_f1": 0.517711920741332
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.9875918912887574,
+      "val_macro_f1": 0.4328019256383257
+    }
+  ],
+  "final": {
+    "train_loss": 0.9875918912887574,
+    "val_macro_f1": 0.4328019256383257
+  },
+  "train_time_s": 55.85,
+  "train_plus_val_time_s": 68.73,
+  "time_note": "train_time_s - лише кроки навчання (304 кроки); train_plus_val_time_s - разом з оцінкою validation після кожної епохи"
+}

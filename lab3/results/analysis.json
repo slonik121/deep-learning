@@ -1,0 +1,158 @@
+{
+  "split_sha256": "148dad92de9a18670c177df9f8757aa6519fb0ea6d74a8ba723cfc4453f0a1bc",
+  "effects": {
+    "F_scratch": 0.4328019256383257,
+    "mean_frozen": 0.8837657141829945,
+    "R_frozen": 0.010095240174428088,
+    "mean_unfreeze": 0.8889401649824826,
+    "R_unfreeze": 0.03700479842727811,
+    "R": 0.03700479842727811,
+    "d_pre": 0.45096378854466884,
+    "d_unf": 0.005174450799488084,
+    "d_total": 0.4561382393441569
+  },
+  "selection": {
+    "regime": "unfreeze",
+    "seed": 3,
+    "val_f1": 0.9037575681204424,
+    "means": {
+      "scratch": 0.4328019256383257,
+      "frozen": 0.8837657141829945,
+      "unfreeze": 0.8889401649824826
+    }
+  },
+  "test": {
+    "macro_f1": 0.9002077988280858,
+    "accuracy": 0.8981358189081226,
+    "se": 0.007804530663002491,
+    "cm": [
+      [
+        197,
+        1,
+        1,
+        1,
+        2,
+        17
+      ],
+      [
+        0,
+        233,
+        1,
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        0,
+        225,
+        46,
+        6,
+        0
+      ],
+      [
+        0,
+        0,
+        30,
+        230,
+        3,
+        0
+      ],
+      [
+        0,
+        0,
+        5,
+        6,
+        244,
+        0
+      ],
+      [
+        30,
+        0,
+        0,
+        0,
+        1,
+        220
+      ]
+    ]
+  },
+  "five_errors": [
+    {
+      "idx": 642,
+      "file": "20202.jpg",
+      "true": "glacier",
+      "pred": "mountain",
+      "prob": 0.856482207775116,
+      "count": 46
+    },
+    {
+      "idx": 807,
+      "file": "20093.jpg",
+      "true": "mountain",
+      "pred": "glacier",
+      "prob": 0.7346417903900146,
+      "count": 30
+    },
+    {
+      "idx": 1348,
+      "file": "20234.jpg",
+      "true": "street",
+      "pred": "buildings",
+      "prob": 0.5523394346237183,
+      "count": 30
+    },
+    {
+      "idx": 130,
+      "file": "20246.jpg",
+      "true": "buildings",
+      "pred": "street",
+      "prob": 0.9999810457229614,
+      "count": 17
+    },
+    {
+      "idx": 669,
+      "file": "20770.jpg",
+      "true": "glacier",
+      "pred": "sea",
+      "prob": 0.764570415019989,
+      "count": 6
+    }
+  ],
+  "runs": {
+    "scratch_seed1": {
+      "train_loss": 0.9875918912887574,
+      "val_macro_f1": 0.4328019256383257,
+      "train_time_s": 55.85
+    },
+    "frozen_seed1": {
+      "train_loss": 0.1654525053501129,
+      "val_macro_f1": 0.8842012435043274,
+      "train_time_s": 11.48
+    },
+    "frozen_seed2": {
+      "train_loss": 0.17565551082293193,
+      "val_macro_f1": 0.8785003294351141,
+      "train_time_s": 11.36
+    },
+    "frozen_seed3": {
+      "train_loss": 0.1895831658442815,
+      "val_macro_f1": 0.8885955696095422,
+      "train_time_s": 11.01
+    },
+    "unfreeze_seed1": {
+      "train_loss": 0.07586530403544506,
+      "val_macro_f1": 0.8667527696931643,
+      "train_time_s": 15.75
+    },
+    "unfreeze_seed2": {
+      "train_loss": 0.10211226241663099,
+      "val_macro_f1": 0.8963101571338412,
+      "train_time_s": 22.17
+    },
+    "unfreeze_seed3": {
+      "train_loss": 0.09193878994633754,
+      "val_macro_f1": 0.9037575681204424,
+      "train_time_s": 18.36
+    }
+  }
+}
