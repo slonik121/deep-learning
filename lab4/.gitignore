@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+# моделі ONNX до репозиторію не додаються (за умовою)
+artifacts/
+*.onnx
+# набір даних не додається
+data/
+intel-image-classification/
+seg_train/
+seg_test/
+seg_pred/
