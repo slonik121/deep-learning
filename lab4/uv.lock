@@ -78,7 +78,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "ml-dtypes", specifier = ">=0.7.0" },
+    { name = "ml-dtypes", specifier = "==0.7.0" },
     { name = "numpy", specifier = "==2.2.6" },
     { name = "onnx", specifier = "==1.18.0" },
     { name = "onnxruntime", specifier = "==1.29.0" },
